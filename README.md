@@ -2,7 +2,7 @@
 
 🚧 Coming Soon
 
-We are in the process of reviewing a research paper.
+🎉 We got accepted!!! (ACL 2026) 🎉
 
-We’re planning to launch **after the first week of April**.  
-Thank you for your patience!
+Our paper has been accepted, and we’re getting everything ready.
+We’ll upload the full project very soon — stay tuned! 🚀
