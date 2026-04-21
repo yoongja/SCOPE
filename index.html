@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>SCOPE Dataset — Spatial Consistency across Perspectives and Viewpoints</title>
+    <title>SCOPE Dataset</title>
 
     <meta name="description"
         content="SCOPE is a benchmark dataset for evaluating spatial reasoning consistency in LVLMs. 20.1K VQA pairs, 939 scenes, 8 viewpoints, 3 task groups." />
@@ -16,6 +16,9 @@
         content="20.1K spatial VQA pairs across 939 scenes and 8 viewpoints for benchmarking LVLMs." />
     <meta property="og:url" content="https://yoongja.github.io/SCOPE/" />
     <meta property="og:type" content="website" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="static/images/favicon.png" />
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css" />
@@ -628,7 +631,7 @@
                 </div>
             </div>
 
-            <!-- Two perspectives -->
+            <!-- Two perspectives
             <div class="columns is-centered" style="margin-top:2.5rem;">
                 <div class="column is-5">
                     <div style="background:#dbeafe; border-radius:16px; padding:1.5rem; text-align:center;">
@@ -652,7 +655,7 @@
                         </p>
                     </div>
                 </div>
-            </div>
+            </div> -->
         </div>
     </section>
 
@@ -698,8 +701,7 @@
 
                         <div class="info-box" style="margin-top:1rem;">
                             <strong>📐 Balanced Directions:</strong>
-                            SCOPE maintains a near-uniform 12.5% distribution across all 8 spatial directions —
-                            addressing the left/right bias found in existing benchmarks.
+                            SCOPE maintains a near-uniform 12.5% distribution across all 8 spatial directions
                         </div>
                     </div>
                 </div>
@@ -890,7 +892,7 @@
                             <td>31.51</td><td>47.74</td><td>26.43</td>
                             <td>22.55</td><td>25.82</td><td>24.59</td><td>41.94</td>
                         </tr>
-                        <tr class="section-header"><td colspan="8">Open-Source Models (selected)</td></tr>
+                        <tr class="section-header"><td colspan="8">Open-Source Models</td></tr>
                         <tr class="best">
                             <td class="model-name">🥇 InternVL2.5-38B</td>
                             <td>39.98</td><td>75.52</td><td>25.82</td>
@@ -915,6 +917,56 @@
                             <td class="model-name">LLaVA-OV-8B</td>
                             <td>35.56</td><td>57.05</td><td>25.10</td>
                             <td>24.88</td><td>25.63</td><td>24.53</td><td>56.16</td>
+                        </tr>
+                        <tr>
+                            <td class="model-name">Qwen2.5-VL-32B</td>
+                            <td>36.23</td><td>64.36</td><td>25.38</td>
+                            <td>24.93</td><td>16.28</td><td>25.73</td><td>60.71</td>
+                        </tr>
+                        <tr>
+                            <td class="model-name">InternVL2.5-8B</td>
+                            <td>33.22</td><td>67.03</td><td>25.06</td>
+                            <td>25.17</td><td>25.41</td><td>23.44</td><td>45.18</td>
+                        </tr>
+                        <tr>
+                            <td class="model-name">Qwen2.5-VL-7B</td>
+                            <td>34.52</td><td>58.51</td><td>24.90</td>
+                            <td>20.68</td><td>25.06</td><td>26.08</td><td>51.88</td>
+                        </tr>
+                        <tr>
+                            <td class="model-name">Qwen2.5-VL-3B</td>
+                            <td>33.71</td><td>46.37</td><td>25.79</td>
+                            <td>24.25</td><td>24.49</td><td>25.14</td><td>56.20</td>
+                        </tr>
+                        <tr>
+                            <td class="model-name">LLaVA-OV-4B</td>
+                            <td>32.08</td><td>56.16</td><td>26.11</td>
+                            <td>24.72</td><td>26.90</td><td>26.82</td><td>31.79</td>
+                        </tr>
+                        <tr>
+                            <td class="model-name">InternVL2.5-2B</td>
+                            <td>30.26</td><td>44.32</td><td>25.00</td>
+                            <td>20.99</td><td>24.65</td><td>25.00</td><td>41.61</td>
+                        </tr>
+                        <tr>
+                            <td class="model-name">LLaMA-3.2-11B</td>
+                            <td>29.82</td><td>35.87</td><td>26.24</td>
+                            <td>21.49</td><td>25.03</td><td>25.57</td><td>44.69</td>
+                        </tr>
+                        <tr>
+                            <td class="model-name">Gemma-3-12B</td>
+                            <td>28.91</td><td>25.00</td><td>25.13</td>
+                            <td>26.44</td><td>24.11</td><td>21.70</td><td>51.07</td>
+                        </tr>
+                        <tr>
+                            <td class="model-name">Gemma-3-27B</td>
+                            <td>28.44</td><td>25.00</td><td>13.20</td>
+                            <td>25.83</td><td>26.40</td><td>27.00</td><td>53.21</td>
+                        </tr>
+                        <tr>
+                            <td class="model-name">Gemma-3-4B</td>
+                            <td>30.36</td><td>25.00</td><td>22.59</td>
+                            <td>24.88</td><td>25.38</td><td>24.50</td><td>59.82</td>
                         </tr>
                     </tbody>
                 </table>
@@ -1058,9 +1110,10 @@ print(dataset["test"][0]) -->
     <!-- FOOTER -->
     <footer>
         <p>
-            © 2026 Yoonji Kim, Jieun Kim, Yujin Jeong, Sung-Bae Cho — Yonsei University
+            This page was built using the
+            <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project Page Template</a>.
             &nbsp;|&nbsp;
-            <a href="https://github.com/yoongja/SCOPE" target="_blank">GitHub</a>
+            © 2026 Yoonji Kim, Jieun Kim, Yujin Jeong, Sung-Bae Cho — Yonsei University
         </p>
     </footer>
 
