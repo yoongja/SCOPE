@@ -455,6 +455,38 @@
             color: #90c8ff;
         }
 
+        /* ── Results table ── */
+        .results-wrapper { overflow-x: auto; }
+        table.results-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.88rem;
+        }
+        .results-table th {
+            background: #1a1a2e;
+            color: #fff;
+            padding: 0.75rem 0.6rem;
+            text-align: center;
+            white-space: nowrap;
+        }
+        .results-table td {
+            padding: 0.55rem 0.6rem;
+            text-align: center;
+            border-bottom: 1px solid #eee;
+        }
+        .results-table tr:nth-child(even) td { background: #f8f9fc; }
+        .results-table .best   { background: #fff3cd !important; font-weight: 700; }
+        .results-table .second { background: #d4edda !important; font-weight: 600; }
+        .results-table .section-header td {
+            background: #e8edf5;
+            font-weight: 700;
+            color: #1a1a2e;
+            text-align: left;
+            padding-left: 1rem;
+        }
+        .results-table .human-row td { background: #eaf4ff !important; font-weight: 700; }
+        .model-name { text-align: left !important; white-space: nowrap; }
+
         /* ── Info box ── */
         .info-box {
             background: #eaf4ff;
@@ -486,6 +518,7 @@
                     <a class="navbar-item" href="#overview">Overview</a>
                     <a class="navbar-item" href="#composition">Composition</a>
                     <a class="navbar-item" href="#tasks">Tasks</a>
+                    <a class="navbar-item" href="#results">Results</a>
                     <a class="navbar-item" href="#download">Download</a>
                     <a class="navbar-item" href="#bibtex">BibTeX</a>
                 </div>
@@ -755,6 +788,140 @@
                 </div>
 
             </div>
+        </div>
+    </section>
+
+    <!-- RESULTS -->
+    <section class="section" id="results" style="background:#f8f9fc;">
+        <div class="container">
+            <h2 class="section-title">Main Results</h2>
+            <p class="section-subtitle">
+                Zero-shot evaluation across 26 LVLMs. Human performance shown as upper bound.
+            </p>
+            <div class="results-wrapper">
+                <table class="results-table">
+                    <thead>
+                        <tr>
+                            <th rowspan="2" class="model-name" style="text-align:left; min-width:160px;">Model</th>
+                            <th rowspan="2">Avg</th>
+                            <th colspan="2">Spatial Consistency</th>
+                            <th colspan="2">Spatial Updating</th>
+                            <th colspan="2">Spatial Integration</th>
+                        </tr>
+                        <tr>
+                            <th>Ego</th><th>Allo</th>
+                            <th>Ego</th><th>Allo</th>
+                            <th>Ego</th><th>Allo</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="human-row">
+                            <td class="model-name">👤 Human</td>
+                            <td>91.24</td>
+                            <td>97.66</td><td>83.12</td>
+                            <td>88.67</td><td>90.00</td>
+                            <td>94.67</td><td>93.33</td>
+                        </tr>
+                        <tr class="section-header"><td colspan="8">Baselines</td></tr>
+                        <tr>
+                            <td class="model-name">Random (25%)</td>
+                            <td>25.00</td><td>25.00</td><td>25.00</td>
+                            <td>25.00</td><td>25.00</td><td>25.00</td><td>25.00</td>
+                        </tr>
+                        <tr>
+                            <td class="model-name">GPT-5.2 (text-only)</td>
+                            <td>22.28</td><td>23.84</td><td>27.19</td>
+                            <td>25.26</td><td>22.94</td><td>22.48</td><td>11.96</td>
+                        </tr>
+                        <tr class="section-header"><td colspan="8">Proprietary Models</td></tr>
+                        <tr class="best">
+                            <td class="model-name">🥇 GPT-5-mini</td>
+                            <td>58.55</td><td>89.55</td><td>34.90</td>
+                            <td>48.45</td><td>26.24</td><td>83.56</td><td>68.57</td>
+                        </tr>
+                        <tr class="second">
+                            <td class="model-name">🥈 Gemini-2.5-Pro</td>
+                            <td>51.26</td><td>88.89</td><td>22.40</td>
+                            <td>47.37</td><td>26.19</td><td>25.00</td><td>97.68</td>
+                        </tr>
+                        <tr>
+                            <td class="model-name">Gemini-2.5-Flash</td>
+                            <td>50.05</td><td>85.40</td><td>25.92</td>
+                            <td>46.78</td><td>25.26</td><td>22.29</td><td>94.64</td>
+                        </tr>
+                        <tr>
+                            <td class="model-name">GPT-5-nano</td>
+                            <td>42.67</td><td>75.45</td><td>30.01</td>
+                            <td>29.65</td><td>24.45</td><td>46.25</td><td>50.18</td>
+                        </tr>
+                        <tr>
+                            <td class="model-name">GPT-5.2</td>
+                            <td>40.68</td><td>66.11</td><td>26.71</td>
+                            <td>28.57</td><td>25.00</td><td>50.75</td><td>46.96</td>
+                        </tr>
+                        <tr>
+                            <td class="model-name">Gemini-2.5-Flash-Lite</td>
+                            <td>32.26</td><td>32.43</td><td>25.49</td>
+                            <td>24.88</td><td>24.08</td><td>25.40</td><td>61.25</td>
+                        </tr>
+                        <tr class="section-header"><td colspan="8">Spatial-Specialized Models</td></tr>
+                        <tr class="best">
+                            <td class="model-name">🥇 RoboBrain-32B</td>
+                            <td>45.37</td><td>87.43</td><td>25.51</td>
+                            <td>23.73</td><td>24.75</td><td>28.63</td><td>82.14</td>
+                        </tr>
+                        <tr>
+                            <td class="model-name">RoboBrain-7B</td>
+                            <td>40.92</td><td>81.49</td><td>25.76</td>
+                            <td>17.39</td><td>26.68</td><td>25.28</td><td>68.93</td>
+                        </tr>
+                        <tr>
+                            <td class="model-name">RoboBrain-3B</td>
+                            <td>35.49</td><td>71.06</td><td>26.33</td>
+                            <td>16.45</td><td>24.62</td><td>26.18</td><td>48.30</td>
+                        </tr>
+                        <tr>
+                            <td class="model-name">SpatialRGPT</td>
+                            <td>34.07</td><td>58.14</td><td>25.22</td>
+                            <td>22.84</td><td>23.10</td><td>25.00</td><td>50.09</td>
+                        </tr>
+                        <tr>
+                            <td class="model-name">SpatialReasoner</td>
+                            <td>31.51</td><td>47.74</td><td>26.43</td>
+                            <td>22.55</td><td>25.82</td><td>24.59</td><td>41.94</td>
+                        </tr>
+                        <tr class="section-header"><td colspan="8">Open-Source Models (selected)</td></tr>
+                        <tr class="best">
+                            <td class="model-name">🥇 InternVL2.5-38B</td>
+                            <td>39.98</td><td>75.52</td><td>25.82</td>
+                            <td>26.49</td><td>24.78</td><td>24.50</td><td>62.77</td>
+                        </tr>
+                        <tr class="second">
+                            <td class="model-name">🥈 InternVL2.5-14B</td>
+                            <td>38.83</td><td>74.86</td><td>24.46</td>
+                            <td>20.50</td><td>25.10</td><td>26.27</td><td>61.76</td>
+                        </tr>
+                        <tr>
+                            <td class="model-name">Qwen2.5-VL-72B</td>
+                            <td>37.78</td><td>68.23</td><td>25.48</td>
+                            <td>26.75</td><td>24.30</td><td>33.99</td><td>47.95</td>
+                        </tr>
+                        <tr>
+                            <td class="model-name">InternVL2.5-78B</td>
+                            <td>36.47</td><td>78.94</td><td>25.51</td>
+                            <td>26.82</td><td>25.82</td><td>27.10</td><td>34.64</td>
+                        </tr>
+                        <tr>
+                            <td class="model-name">LLaVA-OV-8B</td>
+                            <td>35.56</td><td>57.05</td><td>25.10</td>
+                            <td>24.88</td><td>25.63</td><td>24.53</td><td>56.16</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p style="text-align:center; color:#888; font-size:0.85rem; margin-top:1rem;">
+                🟡 Best &nbsp;&nbsp; 🟢 Second-best &nbsp;&nbsp; 🔵 Human performance upper bound
+            </p>
         </div>
     </section>
 
