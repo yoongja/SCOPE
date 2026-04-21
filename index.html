@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SCOPE Dataset — Spatial Consistency across Perspectives and Viewpoints</title>
+
+    <meta name="description"
+        content="SCOPE is a benchmark dataset for evaluating spatial reasoning consistency in LVLMs. 20.1K VQA pairs, 939 scenes, 8 viewpoints, 3 task groups." />
+    <meta name="keywords"
+        content="SCOPE, spatial reasoning, vision-language models, benchmark dataset, egocentric, allocentric, multiview, VQA, ACL 2026" />
+
+    <meta property="og:title" content="SCOPE Dataset" />
+    <meta property="og:description"
+        content="20.1K spatial VQA pairs across 939 scenes and 8 viewpoints for benchmarking LVLMs." />
+    <meta property="og:url" content="https://yoongja.github.io/SCOPE/" />
+    <meta property="og:type" content="website" />
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css" />
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* ── Navbar ── */
+        .navbar {
+            background: #1a1a2e;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .navbar-brand .navbar-item {
+            color: #fff;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .navbar-item {
+            color: #ccc !important;
+        }
+
+        .navbar-item:hover {
+            color: #fff !important;
+            background: transparent !important;
+        }
+
+        .navbar-burger span {
+            background-color: #fff !important;
+        }
+
+        /* ── Hero ── */
+        .hero-section {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            padding: 5rem 1.5rem 4rem;
+            text-align: center;
+        }
+
+        .venue-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: #fff;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            letter-spacing: 0.05em;
+        }
+
+        .hero-title {
+            font-size: 2.6rem;
+            font-weight: 700;
+            color: #fff;
+            line-height: 1.2;
+            margin-bottom: 0.4rem;
+        }
+
+        .hero-title span {
+            color: #5b8dee;
+        }
+
+        .hero-tagline {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 1.05rem;
+            margin-top: 0.5rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 1.8rem;
+            }
+        }
+
+        /* ── Authors ── */
+        .authors-block {
+            margin: 1.5rem 0 0.5rem;
+        }
+
+        .authors-block .author {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .authors-block .author a {
+            color: #90c8ff;
+            text-decoration: none;
+        }
+
+        .authors-block .author a:hover {
+            text-decoration: underline;
+        }
+
+        .affiliation {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.88rem;
+            margin-top: 0.3rem;
+        }
+
+        /* ── Buttons ── */
+        .link-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.75rem;
+            margin-top: 2rem;
+        }
+
+        .link-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.55rem 1.25rem;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.2s;
+            border: 2px solid;
+        }
+
+        .link-btn.arxiv {
+            background: #b31b1b;
+            color: #fff;
+            border-color: #b31b1b;
+        }
+
+        .link-btn.paper {
+            background: #fff;
+            color: #333;
+            border-color: #fff;
+        }
+
+        .link-btn.github {
+            background: #24292e;
+            color: #fff;
+            border-color: #24292e;
+        }
+
+        .link-btn.dataset {
+            background: #ff6b35;
+            color: #fff;
+            border-color: #ff6b35;
+        }
+
+        .link-btn.hf {
+            background: #f5a623;
+            color: #fff;
+            border-color: #f5a623;
+        }
+
+        .link-btn:hover {
+            opacity: 0.85;
+            transform: translateY(-1px);
+        }
+
+        /* ── Section titles ── */
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #1a1a2e;
+            margin-bottom: 0.5rem;
+            text-align: center;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: #5b8dee;
+            margin: 0.5rem auto 1.5rem;
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #555;
+            font-size: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        /* ── Stats ── */
+        .stats-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 3rem 0 1rem;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 16px;
+            padding: 1.25rem 1.75rem;
+            text-align: center;
+            min-width: 130px;
+        }
+
+        .stat-number {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.65);
+            margin-top: 0.25rem;
+        }
+
+        /* ── Overview figure ── */
+        .figure-img {
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+            max-width: 100%;
+        }
+
+        .figure-caption {
+            text-align: center;
+            color: #666;
+            font-size: 0.88rem;
+            margin-top: 0.75rem;
+            font-style: italic;
+        }
+
+        .img-placeholder {
+            background: linear-gradient(135deg, #e8edf5, #d4dce8);
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            color: #8899aa;
+            font-size: 0.9rem;
+            min-height: 200px;
+            border: 2px dashed #c0cce0;
+        }
+
+        .img-placeholder i {
+            font-size: 2.5rem;
+            opacity: 0.5;
+        }
+
+        /* ── Task cards ── */
+        .task-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .task-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            border-left: 5px solid;
+            transition: transform 0.2s;
+        }
+
+        .task-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .task-card.consistency {
+            border-color: #5b8dee;
+        }
+
+        .task-card.updating {
+            border-color: #a78bfa;
+        }
+
+        .task-card.integration {
+            border-color: #34d399;
+        }
+
+        .task-icon {
+            font-size: 2rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .task-name {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #1a1a2e;
+            margin-bottom: 0.4rem;
+        }
+
+        .task-meta {
+            font-size: 0.82rem;
+            font-weight: 600;
+            margin-top: 0.6rem;
+        }
+
+        .task-card.consistency .task-meta {
+            color: #5b8dee;
+        }
+
+        .task-card.updating .task-meta {
+            color: #a78bfa;
+        }
+
+        .task-card.integration .task-meta {
+            color: #34d399;
+        }
+
+        .task-desc {
+            font-size: 0.9rem;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        /* ── Sources ── */
+        .source-card {
+            border-radius: 10px;
+            padding: 1rem 1.25rem;
+            margin-bottom: 0.75rem;
+            font-size: 0.95rem;
+        }
+
+        .source-card strong {
+            display: block;
+            margin-bottom: 0.2rem;
+        }
+
+        .source-card small {
+            color: #666;
+        }
+
+        /* ── Usage box ── */
+        .code-box {
+            background: #0f1729;
+            border-radius: 12px;
+            padding: 1.25rem 1.5rem;
+            font-family: 'Courier New', monospace;
+            font-size: 0.88rem;
+            line-height: 1.7;
+            color: #a8d8ea;
+            white-space: pre-wrap;
+            overflow-x: auto;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .tab-buttons {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .tab-btn {
+            padding: 0.3rem 0.9rem;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            background: #e8edf5;
+            color: #555;
+            transition: all 0.15s;
+        }
+
+        .tab-btn.active {
+            background: #5b8dee;
+            color: #fff;
+        }
+
+        /* ── BibTeX ── */
+        #bibtex {
+            background: #1a1a2e;
+            color: #e8eaf0;
+        }
+
+        #bibtex .section-title {
+            color: #fff;
+        }
+
+        #bibtex .section-title::after {
+            background: #5b8dee;
+        }
+
+        .bibtex-box {
+            background: #0f1729;
+            border-radius: 12px;
+            padding: 1.5rem;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            line-height: 1.7;
+            color: #a8d8ea;
+            white-space: pre-wrap;
+            word-break: break-all;
+            max-width: 800px;
+            margin: 0 auto;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+        }
+
+        .copy-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: #5b8dee;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            padding: 0.3rem 0.7rem;
+            font-size: 0.8rem;
+            cursor: pointer;
+        }
+
+        .copy-btn:hover {
+            background: #4a7de0;
+        }
+
+        /* ── Footer ── */
+        footer {
+            background: #111;
+            color: #888;
+            text-align: center;
+            padding: 2rem 1rem;
+            font-size: 0.88rem;
+        }
+
+        footer a {
+            color: #90c8ff;
+        }
+
+        /* ── Info box ── */
+        .info-box {
+            background: #eaf4ff;
+            border-left: 4px solid #5b8dee;
+            border-radius: 0 10px 10px 0;
+            padding: 1rem 1.25rem;
+            font-size: 0.95rem;
+            color: #1a1a2e;
+            margin: 1.5rem 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar is-fixed-top" role="navigation" aria-label="main navigation">
+        <div class="container">
+            <div class="navbar-brand">
+                <a class="navbar-item" href="#">
+                    <strong>SCOPE</strong>
+                </a>
+                <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false" data-target="navMenu">
+                    <span></span><span></span><span></span>
+                </a>
+            </div>
+            <div id="navMenu" class="navbar-menu">
+                <div class="navbar-end">
+                    <a class="navbar-item" href="#overview">Overview</a>
+                    <a class="navbar-item" href="#composition">Composition</a>
+                    <a class="navbar-item" href="#tasks">Tasks</a>
+                    <a class="navbar-item" href="#download">Download</a>
+                    <a class="navbar-item" href="#bibtex">BibTeX</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div style="padding-top:52px"></div>
+
+    <!-- HERO -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="venue-badge">📄 ACL 2026</div>
+
+            <h1 class="hero-title">
+                <span>SCOPE</span> Dataset
+            </h1>
+            <p style="color:#90c8ff; font-size:1.1rem; font-weight:600; margin-top:0.3rem;">
+                <span style="color:#5b8dee;">S</span>patial
+                <span style="color:#5b8dee;">CO</span>nsistency across
+                <span style="color:#5b8dee;">PE</span>rspectives and Viewpoints
+            </p>
+            <p class="hero-tagline">
+                A benchmark dataset for evaluating spatial reasoning consistency
+                across viewpoints in Large Vision-Language Models.
+            </p>
+
+            <!-- Authors -->
+            <div class="authors-block" style="margin-top:1.5rem;">
+                <p class="author">
+                    <a href="#">Yoonji Kim</a><sup>1</sup>,&nbsp;
+                    <a href="#">Jieun Kim</a><sup>2</sup>,&nbsp;
+                    <a href="#">Yujin Jeong</a><sup>1</sup>,&nbsp;
+                    <a href="#">Sung-Bae Cho</a><sup>1</sup>
+                </p>
+                <p class="affiliation" style="margin-top:0.6rem;">
+                    <sup>1</sup>Dept. of Computer Science &nbsp;·&nbsp;
+                    <sup>2</sup>Dept. of Artificial Intelligence &nbsp;·&nbsp;
+                    Yonsei University, Seoul, South Korea
+                </p>
+            </div>
+
+            <!-- Links -->
+            <div class="link-buttons">
+                <!-- TODO: arXiv 올리면 링크 교체
+      <a class="link-btn arxiv" href="#" target="_blank">
+        <i class="ai ai-arxiv"></i> arXiv
+      </a>
+      <a class="link-btn paper" href="static/pdfs/SCOPE.pdf" target="_blank">
+        <i class="fas fa-file-pdf"></i> Paper
+      </a> -->
+                <a class="link-btn github" href="https://github.com/yoongja/SCOPE" target="_blank">
+                    <i class="fab fa-github"></i> Code
+                </a>
+                <!-- TODO: 데이터셋 공개 시 링크 교체 -->
+                <a class="link-btn dataset" href="#download">
+                    <i class="fas fa-database"></i> Dataset
+                </a>
+                <!-- TODO: HuggingFace 업로드 시 링크 추가
+      <a class="link-btn hf" href="#" target="_blank">
+        <i class="fas fa-cloud-download-alt"></i> HuggingFace
+      </a> -->
+            </div>
+
+            <!-- Stats -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">20.1K</div>
+                    <div class="stat-label">VQA Pairs</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">939</div>
+                    <div class="stat-label">Unique Scenes</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">8</div>
+                    <div class="stat-label">Viewpoints (360°)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">7,512</div>
+                    <div class="stat-label">Views</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- OVERVIEW -->
+    <section class="section" id="overview">
+        <div class="container">
+            <h2 class="section-title">Overview</h2>
+            <p class="section-subtitle">
+                SCOPE discretizes the 360° field into 8 viewpoints at 45° increments
+                and evaluates both egocentric and allocentric spatial reasoning.
+            </p>
+            <div class="columns is-centered">
+                <div class="column is-10">
+                    <img src="static/images/overview.png" alt="SCOPE Overview" class="figure-img"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                    <div class="img-placeholder" style="display:none;">
+                        <i class="fas fa-image"></i>
+                        <span>SCOPE Overview Figure<br /><small>→ static/images/overview.png</small></span>
+                    </div>
+                    <p class="figure-caption">
+                        All tasks query spatial relations between a target object and a reference object
+                        from multiple viewpoints, enabling systematic diagnosis of viewpoint-consistent reasoning.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Two perspectives -->
+            <div class="columns is-centered" style="margin-top:2.5rem;">
+                <div class="column is-5">
+                    <div style="background:#dbeafe; border-radius:16px; padding:1.5rem; text-align:center;">
+                        <div style="font-size:2.5rem; margin-bottom:0.5rem;">👁️</div>
+                        <h4 style="font-weight:700; color:#1d4ed8; font-size:1.1rem;">Egocentric</h4>
+                        <p style="font-size:0.9rem; color:#1e3a6e; margin-top:0.4rem; line-height:1.6;">
+                            Camera-centered perspective. The model reasons about spatial relations as seen from the
+                            camera's viewpoint — <em>left, right, front, behind</em> relative to the observer.
+                        </p>
+                    </div>
+                </div>
+                <div class="column is-1 is-flex is-align-items-center is-justify-content-center"
+                    style="font-size:1.5rem; color:#aaa;">↔</div>
+                <div class="column is-5">
+                    <div style="background:#d1fae5; border-radius:16px; padding:1.5rem; text-align:center;">
+                        <div style="font-size:2.5rem; margin-bottom:0.5rem;">🗺️</div>
+                        <h4 style="font-weight:700; color:#065f46; font-size:1.1rem;">Allocentric</h4>
+                        <p style="font-size:0.9rem; color:#064e3b; margin-top:0.4rem; line-height:1.6;">
+                            Scene-centered perspective. The model reasons about spatial relations between objects in the
+                            world — independent of the observer's position.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DATASET COMPOSITION -->
+    <section class="section" id="composition" style="background:#f8f9fc;">
+        <div class="container">
+            <h2 class="section-title">Dataset Composition</h2>
+            <p class="section-subtitle">
+                Four data sources spanning real-world, synthetic, and large-scale 3D scenes
+            </p>
+            <div class="columns is-vcentered">
+                <div class="column is-5">
+                    <img src="static/images/dataset_composition.png" alt="Dataset Composition" class="figure-img"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                    <div class="img-placeholder" style="display:none; min-height:260px;">
+                        <i class="fas fa-chart-pie"></i>
+                        <span>Dataset Composition<br /><small>→ static/images/dataset_composition.png</small></span>
+                    </div>
+                </div>
+                <div class="column is-7">
+                    <div style="padding: 0 1rem;">
+
+                        <div class="source-card" style="background:#f0f4ff; border-left:4px solid #5b8dee;">
+                            <strong>WildRGB-D &nbsp;<span style="font-weight:400; color:#5b8dee;">52.65%</span></strong>
+                            <small>Real-world tabletop RGB-D scenes with diverse spatial configurations</small>
+                        </div>
+
+                        <div class="source-card" style="background:#f5f0ff; border-left:4px solid #a78bfa;">
+                            <strong>SCOPE-Synthetic &nbsp;<span
+                                    style="font-weight:400; color:#a78bfa;">35.12%</span></strong>
+                            <small>Indoor/outdoor Blender-rendered scenes with precise 3D ground-truth metadata</small>
+                        </div>
+
+                        <div class="source-card" style="background:#f0fff4; border-left:4px solid #34d399;">
+                            <strong>SCOPE-Real &nbsp;<span style="font-weight:400; color:#34d399;">9.67%</span></strong>
+                            <small>Expert-curated real-world photographs with verified spatial annotations</small>
+                        </div>
+
+                        <div class="source-card" style="background:#fff8f0; border-left:4px solid #f59e0b;">
+                            <strong>DL3DV-10K &nbsp;<span style="font-weight:400; color:#f59e0b;">2.56%</span></strong>
+                            <small>Large-scale point-of-interest scenes for diverse scene coverage</small>
+                        </div>
+
+                        <div class="info-box" style="margin-top:1rem;">
+                            <strong>📐 Balanced Directions:</strong>
+                            SCOPE maintains a near-uniform 12.5% distribution across all 8 spatial directions —
+                            addressing the left/right bias found in existing benchmarks.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Split table -->
+            <!-- <div style="margin-top:2.5rem; overflow-x:auto;">
+      <h3 style="font-size:1.1rem; font-weight:700; text-align:center; margin-bottom:1rem; color:#1a1a2e;">Dataset Splits</h3>
+      <table style="width:100%; max-width:700px; margin:0 auto; border-collapse:collapse; font-size:0.92rem; background:#fff; border-radius:12px; overflow:hidden; box-shadow:0 4px 20px rgba(0,0,0,0.08);">
+        <thead>
+          <tr style="background:#1a1a2e; color:#fff;">
+            <th style="padding:0.75rem 1rem; text-align:left;">Split</th>
+            <th style="padding:0.75rem 1rem; text-align:center;">Scenes</th>
+            <th style="padding:0.75rem 1rem; text-align:center;">VQA Pairs</th>
+            <th style="padding:0.75rem 1rem; text-align:center;">Perspectives</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-bottom:1px solid #eee;">
+            <td style="padding:0.65rem 1rem; font-weight:600;">Spatial Consistency</td>
+            <td style="padding:0.65rem 1rem; text-align:center;">939</td>
+            <td style="padding:0.65rem 1rem; text-align:center;">~7.5K</td>
+            <td style="padding:0.65rem 1rem; text-align:center;">Ego · Allo</td>
+          </tr>
+          <tr style="border-bottom:1px solid #eee; background:#f8f9fc;">
+            <td style="padding:0.65rem 1rem; font-weight:600;">Spatial Updating</td>
+            <td style="padding:0.65rem 1rem; text-align:center;">939</td>
+            <td style="padding:0.65rem 1rem; text-align:center;">~6.3K</td>
+            <td style="padding:0.65rem 1rem; text-align:center;">Ego · Allo</td>
+          </tr>
+          <tr>
+            <td style="padding:0.65rem 1rem; font-weight:600;">Spatial Integration</td>
+            <td style="padding:0.65rem 1rem; text-align:center;">939</td>
+            <td style="padding:0.65rem 1rem; text-align:center;">~6.3K</td>
+            <td style="padding:0.65rem 1rem; text-align:center;">Ego · Allo</td>
+          </tr>
+          <tr style="background:#e8edf5; font-weight:700;">
+            <td style="padding:0.65rem 1rem;">Total</td>
+            <td style="padding:0.65rem 1rem; text-align:center;">939</td>
+            <td style="padding:0.65rem 1rem; text-align:center;">20,100</td>
+            <td style="padding:0.65rem 1rem; text-align:center;">6 subsets</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div> -->
+    </section>
+
+    <!-- TASK GROUPS -->
+    <section class="section" id="tasks">
+        <div class="container">
+            <h2 class="section-title">Task Groups</h2>
+            <p class="section-subtitle">
+                Three tasks probe distinct aspects of viewpoint-consistent spatial reasoning
+            </p>
+            <div class="task-grid">
+
+                <div class="task-card consistency">
+                    <div class="task-icon">🔄</div>
+                    <div class="task-name">Spatial Consistency</div>
+                    <p class="task-desc">
+                        The same spatial relation is queried from all 8 viewpoints.
+                        Correct answers must be coherent across every view.
+                    </p>
+                    <p class="task-meta">Factors: Relational · Depth · Orientation</p>
+                </div>
+
+                <div class="task-card updating">
+                    <div class="task-icon">🧭</div>
+                    <div class="task-name">Spatial Updating</div>
+                    <p class="task-desc">
+                        Models infer object positions after an imagined counter-clockwise
+                        rotation around a midpoint by a given angle.
+                    </p>
+                    <p class="task-meta">Factors: Relational · Depth · Orientation · Occlusion</p>
+                </div>
+
+                <div class="task-card integration">
+                    <div class="task-icon">🗺️</div>
+                    <div class="task-name">Spatial Integration</div>
+                    <p class="task-desc">
+                        Given 4 images from different angles, models must identify
+                        which view (or object) satisfies a spatial statement.
+                    </p>
+                    <p class="task-meta">Factors: Relational · Depth · Orientation · Occlusion</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- DOWNLOAD & USAGE -->
+    <section class="section" id="download" style="background:#f8f9fc;">
+        <div class="container">
+            <h2 class="section-title">Download & Usage</h2>
+            <p class="section-subtitle">
+                Coming soon — the dataset will be released on HuggingFace and GitHub
+            </p>
+
+            <!-- TODO: 공개 시 실제 링크로 교체 -->
+            <div style="text-align:center; margin-bottom:2.5rem;">
+                <div
+                    style="display:inline-block; background:#fff3cd; border:1px solid #ffc107; border-radius:10px; padding:0.75rem 1.5rem; font-size:0.95rem; color:#856404;">
+                    ⏳ &nbsp;Dataset release is pending ACL 2026 camera-ready. Check back soon!
+                </div>
+            </div>
+
+            <div class="columns">
+                <div class="column is-6">
+                    <h4 style="font-weight:700; margin-bottom:0.75rem; color:#1a1a2e;">
+                        <i class="fas fa-folder-open" style="color:#5b8dee;"></i> &nbsp;File Structure
+                    </h4>
+                    <div class="code-box">SCOPE/
+├── dataset/
+│   ├── task1.jsonl  (Ego Spatial Consistency)
+│   ├── task2.jsonl  (Allo Spatial Consistency)
+│   ├── task3.jsonl  (Ego Spatial Updating)
+│   ├── task4.jsonl  (Ego Spatial Integration)
+│   ├── task5.jsonl  (Allo Spatial Updating)
+│   ├── task6.jsonl  (Allo Spatial Integration)
+│   └── image/
+│       ├── {scene_id}/
+│       │   ├── frame_0deg.png
+│       │   ├── frame_45deg.png
+│       │   ├── ...
+│       │   └── frame_315deg.png
+│       └── occlusion/
+│           └── {scene_id}/
+│               └── frame_{deg}deg.png
+├── evaluate/
+│   ├── src/
+│   └── scripts/
+└── inference/
+    ├── multi_integration/
+    └── viewpoint_invariance_and_spatial_updating/</div>
+                </div>
+                <div class="column is-6">
+                    <h4 style="font-weight:700; margin-bottom:0.75rem; color:#1a1a2e;">
+                        <i class="fas fa-code" style="color:#5b8dee;"></i> &nbsp;Sample Entry
+                    </h4>
+                    <div class="code-box">{
+  "image": "dl3dv_2/frame_0deg.png",
+  "camera_yaw_deg": 0,
+  "source_folder": "dl3dv_2",
+  "object_subject": "bench",
+  "object_reference": "trash can",
+  "question": "From the camera's perspective,
+    where is bench relative to trash can?",
+  "options": {
+    "A": "front",
+    "B": "behind",
+    "C": "left",
+    "D": "right"
+  },
+  "answer": "C",
+  "answer_text": "left",
+  "question_type": "mcq_4"
+}</div>
+                </div>
+            </div>
+
+            <div style="margin-top:2rem;">
+                <h4 style="font-weight:700; margin-bottom:0.75rem; color:#1a1a2e;">
+                    <i class="fab fa-python" style="color:#5b8dee;"></i> &nbsp;Quick Start
+                </h4>
+                <div class="code-box"># Load with HuggingFace Datasets (coming soon)
+                    <!-- from datasets import load_dataset
+
+dataset = load_dataset("yoongja/SCOPE", "consistency_ego")
+print(dataset["test"][0]) -->
+                </div>
+            </div>
+
+            <div class="columns" style="margin-top:2rem;">
+                <div class="column is-4">
+                    <div
+                        style="background:#fff; border-radius:12px; padding:1.25rem; box-shadow:0 2px 12px rgba(0,0,0,0.07); text-align:center;">
+                        <div style="font-size:1.8rem; margin-bottom:0.4rem;">📦</div>
+                        <strong>Format</strong>
+                        <p style="font-size:0.88rem; color:#555; margin-top:0.3rem;">JSONL + PNG images<br />~2.4 GB total</p>
+                    </div>
+                </div>
+                <div class="column is-4">
+                    <div
+                        style="background:#fff; border-radius:12px; padding:1.25rem; box-shadow:0 2px 12px rgba(0,0,0,0.07); text-align:center;">
+                        <div style="font-size:1.8rem; margin-bottom:0.4rem;">⚖️</div>
+                        <strong>License</strong>
+                        <p style="font-size:0.88rem; color:#555; margin-top:0.3rem;">CC BY 4.0<br />Free for research
+                            use</p>
+                    </div>
+                </div>
+                <div class="column is-4">
+                    <div
+                        style="background:#fff; border-radius:12px; padding:1.25rem; box-shadow:0 2px 12px rgba(0,0,0,0.07); text-align:center;">
+                        <div style="font-size:1.8rem; margin-bottom:0.4rem;">📬</div>
+                        <strong>Contact</strong>
+                        <p style="font-size:0.88rem; color:#555; margin-top:0.3rem;">yoonjikim@yonsei.ac.kr</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BIBTEX -->
+    <section class="section" id="bibtex">
+        <div class="container">
+            <h2 class="section-title">BibTeX</h2>
+            <!-- <div class="bibtex-box" id="bibtex-content">@inproceedings{kim2026scope,
+                title = {Diagnosing Spatial Consistency across Perspectives and Viewpoints in Large Vision-Language
+                Models},
+                author = {Yoonji Kim and Jieun Kim and Yujin Jeong and Sung-Bae Cho},
+                booktitle = {Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics
+                (ACL)},
+                year = {2026},
+                url = {https://github.com/yoongja/SCOPE}
+                }
+                <button class="copy-btn" onclick="copyBibtex()">Copy</button>
+            </div> -->
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>
+            © 2026 Yoonji Kim, Jieun Kim, Yujin Jeong, Sung-Bae Cho — Yonsei University
+            &nbsp;|&nbsp;
+            <a href="https://github.com/yoongja/SCOPE" target="_blank">GitHub</a>
+        </p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const burger = document.querySelector('.navbar-burger');
+            const menu = document.querySelector('.navbar-menu');
+            if (burger) burger.addEventListener('click', () => {
+                burger.classList.toggle('is-active');
+                menu.classList.toggle('is-active');
+            });
+        });
+
+        function copyBibtex() {
+            const text = document.getElementById('bibtex-content').innerText
+                .replace('Copy', '').trim();
+            navigator.clipboard.writeText(text).then(() => {
+                const btn = document.querySelector('.copy-btn');
+                btn.textContent = '✓ Copied!';
+                setTimeout(() => btn.textContent = 'Copy', 2000);
+            });
+        }
+    </script>
+
+</body>
+
+</html>
